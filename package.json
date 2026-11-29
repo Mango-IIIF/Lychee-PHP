@@ -6,8 +6,8 @@
     "build": "rm -rf public/vendor && mkdir -p public/vendor && cp -R node_modules/@mango-iiif/lychee/src/dist public/vendor/lychee && cp -R node_modules/@mango-iiif/iiif-viewer/src/dist public/vendor/mango && cp -R node_modules/bootstrap/dist public/vendor/bootstrap"
   },
   "dependencies": {
-    "@mango-iiif/iiif-viewer": "^0.10.1",
-    "@mango-iiif/lychee": "^0.5.5",
+    "@mango-iiif/iiif-viewer": "^0.11.0",
+    "@mango-iiif/lychee": "^0.6.0",
     "bootstrap": "^5.3.9"
   }
 }
