@@ -106,8 +106,14 @@
                     {
                         "type": "SpecificResource",
                         "source": {
-                            "id": "https://404mike.github.io/iiif-training/manifests/3026556.json/canvas/0",
-                            "type": "Canvas"
+                            "id": "http://localhost:8080/node/3026556",
+                            "type": "Text",
+                            "format": "text/html"
+                        },
+                        "label": {
+                            "en": [
+                                "Manx shearwater 'AX 6587' returning to Skokholm island, Pembrokeshire, 1952"
+                            ]
                         }
                     }
                 ],

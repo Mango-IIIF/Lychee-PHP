@@ -43,9 +43,9 @@ final class SampleAnnotationsTest extends TestCase
         $items = $this->getJson('/iiif/3/item/445580/annotations')->json('items');
 
         self::assertSame($this->canvasUri(self::CASTLE), $items[0]['target']['source']['id']);
-        // A link to another item points at that item's canvas on this site.
+        // A link to another item points at that item's page on this site.
         $link = collect($this->getJson('/iiif/3/item/3026546/annotations')->json('items'))->firstWhere('motivation', 'linking');
-        self::assertSame($this->canvasUri(3026556), $link['body'][1]['source']['id']);
+        self::assertSame('http://localhost:8080/node/3026556', $link['body'][1]['source']['id']);
     }
 
     public function testAiSuggestedAnnotationsOnARecordingKeepTheirGeneratorClassificationAndTimeRange(): void
