@@ -12,7 +12,9 @@ use App\Iiif\CollectionBuilder;
 use App\Iiif\IiifResponse;
 use App\Iiif\ItemManifestBuilder;
 use App\Node\NodeRepository;
+use Database\Seeders\RecordingTranscriptSeeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Pcw\Iiif\Presentation\Model\Resource;
 use Pcw\Iiif\Presentation\Validation\Validator;
 use Tests\LycheeJson;
@@ -109,7 +111,7 @@ final class SiteTest extends TestCase
         self::assertArrayNotHasKey('service', $manifest);
     }
 
-    public function testAnAudioManifestHasItsRecordingCoverTranscriptChaptersAndCredit(): void
+    public function testAnAudioManifestHasItsRecordingCoverChaptersAndCredit(): void
     {
         $manifest = $this->manifestJson(self::AUDIO);
         $canvas = $manifest['items'][0];
@@ -119,16 +121,53 @@ final class SiteTest extends TestCase
         // The cover is shown while it plays, and before.
         self::assertSame('Image', $canvas['accompanyingCanvas']['items'][0]['items'][0]['body']['type']);
         self::assertArrayHasKey('placeholderCanvas', $canvas);
-        // The transcript, embedded as a supplementing annotation, and as a download.
-        $transcript = $canvas['annotations'][0]['items'][0];
-        self::assertSame('supplementing', $transcript['motivation']);
-        self::assertSame(['format' => 'text/vtt', 'language' => 'en'], array_intersect_key($transcript['body'], ['format' => 1, 'language' => 1]));
-        self::assertSame('text/vtt', $canvas['rendering'][0]['format']);
         // 14 chapters under one table of contents, on this site's canvas.
         self::assertCount(14, $manifest['structures'][0]['items']);
         self::assertSame($canvas['id'] . '#t=0,190', $manifest['structures'][0]['items'][0]['items'][0]['id']);
         // The credit line, with the licence.
         self::assertStringContainsString('Creative Archive Licence</a>', $manifest['requiredStatement']['value']['en'][0]);
+    }
+
+    public function testBothRecordingsHaveEnglishAndWelshTranscriptsAndDownloads(): void
+    {
+        foreach ([self::AUDIO, self::VIDEO] as $nid) {
+            $canvas = $this->manifestJson($nid)['items'][0];
+            $transcript = $canvas['annotations'][0]['items'][0];
+            self::assertSame('supplementing', $transcript['motivation']);
+            self::assertSame('Choice', $transcript['body']['type']);
+
+            $tracks = $transcript['body']['items'];
+            self::assertSame(['en', 'cy'], array_column($tracks, 'language'));
+            self::assertSame(['text/vtt', 'text/vtt'], array_column($tracks, 'format'));
+            self::assertSame(array_column($tracks, 'id'), array_column($canvas['rendering'], 'id'));
+            self::assertStringEndsWith("/storage/transcripts/$nid-cy.vtt", $tracks[1]['id']);
+            self::assertArrayHasKey('cy', $tracks[1]['label']);
+
+            $disk = Storage::disk('public');
+            self::assertSame(
+                file_get_contents(base_path("manifests/files/$nid/transcript-cy.vtt")),
+                $disk->get("transcripts/$nid-cy.vtt"),
+            );
+        }
+    }
+
+    public function testExistingInstallationsCanAddTheWelshTracksWithoutReimportingItems(): void
+    {
+        DB::table('node__field_transcript')->where('field_transcript_langcode', 'cy')->delete();
+        $audio = $this->node(self::AUDIO);
+        $video = $this->node(self::VIDEO);
+
+        $this->seed(RecordingTranscriptSeeder::class);
+        $fileCount = DB::table('file_managed')->count();
+        $this->seed(RecordingTranscriptSeeder::class);
+
+        self::assertSame($fileCount, DB::table('file_managed')->count());
+        foreach ([$audio, $video] as $before) {
+            $after = $this->node($before->nid);
+            self::assertSame($before->vid, $after->vid);
+            self::assertSame($before->transcripts[0]->fid, $after->transcripts[0]->fid);
+            self::assertSame(['en', 'cy'], array_column($after->transcripts, 'langcode'));
+        }
     }
 
     public function testAVideoManifestHasItsStreamAndPoster(): void
@@ -150,6 +189,26 @@ final class SiteTest extends TestCase
         self::assertSame('2015-04-30T00:00:00Z', $manifest['navDate']);
         self::assertSame(['en' => ['Creator'], 'cy' => ['Crëwr']], $manifest['metadata'][0]['label']);
         self::assertSame(['none' => ['Gruffydd E. Jones']], $manifest['metadata'][0]['value']);
+    }
+
+    public function testTheManifestOmitsMissingOptionalFieldsAndKeepsAnUnparsedDateAsMetadata(): void
+    {
+        DB::table('node__body')->where('entity_id', self::CASTLE)->update(['body_value' => ' ']);
+        DB::table('node__field_creator')->where('entity_id', self::CASTLE)->delete();
+        DB::table('node__field_date')->where('entity_id', self::CASTLE)->update(['field_date_value' => 'circa 2015']);
+
+        $manifest = $this->manifestJson(self::CASTLE);
+
+        self::assertArrayNotHasKey('summary', $manifest);
+        self::assertArrayNotHasKey('requiredStatement', $manifest);
+        self::assertArrayNotHasKey('navDate', $manifest);
+        self::assertSame([['en' => ['Date'], 'cy' => ['Dyddiad']], ['en' => ['Contributed by'], 'cy' => ['Cyfrannwyd gan']]], array_column($manifest['metadata'], 'label'));
+        self::assertSame(['none' => ['circa 2015']], $manifest['metadata'][0]['value']);
+
+        DB::table('users_field_data')->where('uid', self::RHYS)->update(['status' => 0]);
+
+        $manifest = $this->manifestJson(self::CASTLE);
+        self::assertSame([['en' => ['Date'], 'cy' => ['Dyddiad']]], array_column($manifest['metadata'], 'label'));
     }
 
     public function testTheEditorOffersWhatTheServerWillAccept(): void

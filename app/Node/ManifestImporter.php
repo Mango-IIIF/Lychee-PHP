@@ -87,6 +87,25 @@ final class ManifestImporter
     }
 
     /**
+     * Imports new transcript languages for a recording that is already installed.
+     *
+     * @param array<string, mixed> $manifest
+     */
+    public function syncTranscripts(Node $node, array $manifest, string $filesDirectory): void
+    {
+        $canvas = $manifest['items'][0] ?? null;
+        if (!is_array($canvas)) {
+            throw new \InvalidArgumentException("Item {$node->nid}: the source manifest has no canvas");
+        }
+
+        $existingLanguages = array_column($node->transcripts, 'langcode');
+        $transcripts = $this->transcripts($node->nid, $canvas, $filesDirectory, $existingLanguages);
+        if ($transcripts !== []) {
+            $this->nodes->addTranscripts($node->nid, $node->ownerUid, $transcripts);
+        }
+    }
+
+    /**
      * Moves the chapters onto this site's canvases and range ids, checks them with php-iiif
      * against the item's new manifest, and saves them.
      *
@@ -175,10 +194,11 @@ final class ManifestImporter
      * the local copies in $filesDirectory.
      *
      * @param array<string, mixed> $canvas
+     * @param list<string> $existingLanguages
      *
      * @return list<array{uri: string, langcode: string, label: string}>
      */
-    private function transcripts(int $nid, array $canvas, string $filesDirectory): array
+    private function transcripts(int $nid, array $canvas, string $filesDirectory, array $existingLanguages = []): array
     {
         $transcripts = [];
         foreach ($canvas['annotations'] ?? [] as $page) {
@@ -189,6 +209,9 @@ final class ManifestImporter
                 $body = $annotation['body'] ?? [];
                 foreach (($body['type'] ?? null) === 'Choice' ? ($body['items'] ?? []) : [$body] as $file) {
                     if (($file['format'] ?? null) !== 'text/vtt' || !is_string($file['id'] ?? null) || !is_string($file['language'] ?? null)) {
+                        continue;
+                    }
+                    if (in_array($file['language'], $existingLanguages, true)) {
                         continue;
                     }
                     $local = $filesDirectory . '/' . basename((string) parse_url($file['id'], PHP_URL_PATH));

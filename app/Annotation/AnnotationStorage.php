@@ -70,30 +70,30 @@ final class AnnotationStorage
     }
 
     /**
-     * The node's published annotations whose label, text or linked resource names contain the
-     * query, in English or Welsh (tender WP7).
+     * The node's published annotations where any of the fields contains the text, ignoring case
+     * (tender WP7). Used by AnnotationSearch.
+     *
+     * (Drupal: an entity query, e.g. $or = $query->orConditionGroup(), then for each field
+     * $or->condition("$field.$property", $text, 'CONTAINS'), with conditions on field_item and
+     * moderation_state.)
+     *
+     * @param list<array{string, string}> $fields [field, property] pairs to look in
      *
      * @return list<array<string, mixed>> oldest first
      */
-    public function searchPublished(int $nid, string $query): array
+    public function searchPublished(int $nid, string $text, array $fields): array
     {
-        $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $query) . '%';
-        $columns = [];
-        foreach (['en', 'cy'] as $langcode) {
-            $columns[] = [AnnotationFields::LABEL[$langcode], AnnotationFields::LABEL[$langcode] . '_value'];
-            $columns[] = [AnnotationFields::BODY[$langcode], AnnotationFields::BODY[$langcode] . '_value'];
-            $columns[] = [AnnotationFields::RESOURCE, AnnotationFields::RESOURCE . "_title_$langcode"];
-        }
+        $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $text) . '%';
 
         $ids = $this->db->table('annotation__field_item as i')
             ->join('annotation_field_data as d', 'd.id', '=', 'i.entity_id')
             ->where('i.field_item_target_id', $nid)
             ->where('d.moderation_state', ModerationState::Published->value)
-            ->where(function ($matches) use ($columns, $like): void {
-                foreach ($columns as [$field, $column]) {
-                    $matches->orWhereExists(fn ($text) => $text->from("annotation__$field as t")
+            ->where(function ($matches) use ($fields, $like): void {
+                foreach ($fields as [$field, $property]) {
+                    $matches->orWhereExists(fn ($values) => $values->from("annotation__$field as t")
                         ->whereColumn('t.entity_id', 'i.entity_id')
-                        ->whereRaw("t.$column LIKE ? ESCAPE '\\'", [$like]));
+                        ->whereRaw("t.{$field}_{$property} LIKE ? ESCAPE '\\'", [$like]));
                 }
             })
             ->orderBy('i.entity_id')

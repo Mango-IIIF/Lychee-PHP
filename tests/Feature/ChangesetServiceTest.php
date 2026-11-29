@@ -318,6 +318,15 @@ final class ChangesetServiceTest extends TestCase
         self::assertSame(422, $this->rejected(self::MODERATOR, created: [$note])->httpStatus());
     }
 
+    public function testATagCannotSayWhatKindOfThingItIs(): void
+    {
+        // A "classifying" body, as Lychee's RAMP prototype used to write: there's no field for it.
+        $tag = LycheeJson::tag(LycheeJson::draft(1), $this->canvas, $this->manifest, 'Danny Frisby');
+        $tag['body'] = [$tag['body'], ['type' => 'TextualBody', 'value' => 'Person', 'purpose' => 'classifying', 'format' => 'text/plain']];
+
+        self::assertSame(422, $this->rejected(self::MODERATOR, created: [$tag])->httpStatus());
+    }
+
     // Helpers
 
     /**

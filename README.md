@@ -8,7 +8,7 @@ A Laravel site that behaves like a small People's Collection Wales: a gallery of
 4. On save, the page POSTs Lychee's `getChangeset()`. The server checks every change (php-iiif's `AnnotationParser` against the item's manifest, and the tender's permission rules), then saves all of it or none of it.
 5. New and changed annotations wait for a moderator. Only published annotations appear at the IIIF URLs.
 
-The sample items are thirteen image manifests from [404mike/iiif-training](https://github.com/404mike/iiif-training), and two recordings from Lychee's demo (`apps/demo/fixtures`): an audio interview (550555) and a video interview (574604), each with a WebVTT transcript, chapters and AI-suggested annotations. Their images, audio and video are served from GitHub Pages, People's Collection Wales and Mux, so the browser needs internet access. The transcripts are stored on the site.
+The sample items are thirteen image manifests from [404mike/iiif-training](https://github.com/404mike/iiif-training), and two recordings from Lychee's demo (`apps/demo/fixtures`): an audio interview (550555) and a video interview (574604), each with English and Welsh WebVTT transcripts, chapters and AI-suggested annotations. The Welsh tracks are unreviewed machine translations of the draft English transcripts and use the same cue timings. The sample media are served from GitHub Pages, People's Collection Wales and Mux. The transcripts are stored on the site.
 
 ## Run it with Docker
 
@@ -81,17 +81,19 @@ All are public, read-only, built by php-iiif from storage on each request, and s
 
 | URL | Returns | Built with |
 |---|---|---|
-| `/iiif/3/item/{nid}/manifest` | The item's manifest: label, summary, metadata, credit line and navDate from its fields; one canvas per file (`…/canvas/{fid}`), with a recording's cover image and transcripts; the table of contents or chapters; and, once it has published annotations, a reference to them and its search service | `ManifestMapper::mapTranslations()`, configured in `app/Iiif/ItemManifestBuilder.php` |
+| `/iiif/3/item/{nid}/manifest` | The item's manifest: label, summary, metadata, credit line and navDate from its fields; one canvas per file (`…/canvas/{fid}`), with a recording's cover image and transcripts; the table of contents or chapters; and, once it has published annotations, a reference to them and its search service | `ItemManifestBuilder::build()` |
 | `/iiif/3/item/{nid}/annotations` | Its published annotations, as an AnnotationPage | `AnnotationMapper::mapPages()` |
 | `/iiif/3/item/{nid}/annotation/{aid}` | One published annotation | `AnnotationMapper::map()` |
 | `/iiif/3/item/{nid}/search?q=` | IIIF Content Search 2.0 over its published annotations' labels, text and linked names, in English and Welsh | `SearchResponse`, `TextQuoteSelector` in `app/Iiif/AnnotationSearch.php` |
-| `/iiif/3/collection/{nid}` | A collection, listing its items' manifests | `CollectionMapper`, configured in `app/Iiif/CollectionBuilder.php` |
+| `/iiif/3/collection/{nid}` | A collection, listing its items' manifests | `CollectionBuilder::build()` |
 
 Only the file id is stored for an annotation's target (`field_canvas_key`, a reference to `file_managed`). The canvas URI is built from it when the annotation is published.
 
 An item with no published annotations has no `annotations` or `service` in its manifest; both appear when the first one is published. The `/annotations` and `/search` URLs still answer, with nothing in them.
 
 A recording's transcripts (one WebVTT file per language, tender WP4) are stored at `/storage/transcripts/{nid}-{langcode}.vtt`, also readable from any origin. They are in the manifest as a `supplementing` annotation on the recording's canvas, which Mango and Lychee show as a searchable transcript, and as downloads.
+
+On an existing installation, run `php artisan db:seed --class=RecordingTranscriptSeeder --force` to add the bundled Welsh tracks. The seeder adds missing transcript languages to the two recordings and can be rerun.
 
 The editor opens the item's public manifest, and also loads a private annotation page, `/node/{nid}/annotate/annotations` (logged in, no CORS), through Lychee's `annotations.sources`. That page adds the pending annotations the user may see (their own; all of them on an item they own; all of them for a moderator), marked `"schema:creativeWorkStatus": "Draft"`, so their work doesn't disappear from the editor while it waits for a moderator, and Lychee tags it "Awaiting moderation" (`app/Iiif/EditorSource.php`). See [issues/README.md](issues/README.md#draft-annotations-who-sees-them).
 
@@ -146,17 +148,17 @@ Table names follow Drupal's SQL storage, so the queries read like the ones Drupa
 | `node__field_items` | A collection's items |
 | `migrate_map_iiif_canvas` | Which file each source canvas became |
 | `annotation`, `annotation_field_data` | Each annotation's id, uuid, creator, moderation state and dates |
-| `annotation__{field}` | One table per field in `AnnotationFields::STORAGE`: `entity_id`, `delta`, `{field}_{property}`. Besides text, labels, targets and linked resources, these record which AI tool suggested an annotation, its classification (Person, Place…) and its text's purpose, as written by Lychee's RAMP prototype |
+| `annotation__{field}` | One table per field in `AnnotationFields::STORAGE`: `entity_id`, `delta`, `{field}_{property}`. Besides text, labels, targets and linked resources, these record which AI tool suggested an annotation and its text's purpose, as written by Lychee's RAMP prototype |
 | `annotation_changeset_log` | Every accepted changeset, for the submission page |
 
 ## Where php-iiif is used
 
 | php-iiif | Used in | For |
 |---|---|---|
-| `ManifestMapper`, `MappingConfig`, `MediaResolver`, `MapRightsResolver` | `ItemManifestBuilder`, `NodeMediaResolver` | Each item's manifest, from its translations (`Node::translations()`, shaped like Drupal's `$node->toArray()`); the resolver says what each file is (image, sound, video or WebVTT transcript) and supplies the cover image; the licence becomes part of the attribution. Untranslated fields (creator, date, credit line) are `translatable: false`, and the transcripts come from `transcripts('field_transcript', for: 'field_media', downloads: true)` |
-| `CollectionMapper::mapTranslations()` | `CollectionBuilder` | Collections in English and Welsh, with each member described by the item mapping |
+| `Manifest`, `Canvas`, `LanguageMap`, `RequiredStatement` | `ItemManifestBuilder`, `ItemManifestMedia` | Setting each property from the node fields, including the translated title and description, the credit line and licence, and the canvases, cover and transcripts |
+| `Collection`, `ManifestReference` | `CollectionBuilder`, `ItemManifestBuilder::buildReference()` | Collections in English and Welsh with references that carry each item's title, navigation date and thumbnail |
 | `TemplateIdStrategy` / `PublishingIdStrategy` (with the tender's templates, in `UriScheme`) | `AppServiceProvider` | Minting `…/iiif/3/item/{nid}/manifest`, `…/canvas/{fid}`, `…/annotation/{aid}`, `…/annotations`, `…/search` and `…/collection/{nid}`, and reading them back when an annotation comes back to be changed |
-| `AnnotationMappingConfig` | `AnnotationFields::mapping()` | Describing the annotation fields once, including the creator as a Person with their name, the moderation state (`status()`: pending as `"Draft"`, rejected as `"Rejected"`), and the RAMP fields (`annotationGenerator`, `classification`, `bodyPurpose`, `resourceFormat`) |
+| `AnnotationMappingConfig` | `AnnotationFields::mapping()` | Describing the annotation fields once, including the creator as a Person with their name, the moderation state (`status()`: pending as `"Draft"`, rejected as `"Rejected"`), and the RAMP fields (`annotationGenerator`, `bodyPurpose`, `resourceFormat`) |
 | `AnnotationParser` | `ChangesetValidator` | W3C JSON → field values, given the item's `Manifest`, so a target on any other canvas or manifest is refused |
 | `AnnotationMapper::check()` | `ChangesetValidator` | Motivation rules, e.g. a tag needs text |
 | `AnnotationMapper::mapPages()` / `map()` | `AnnotationPagePublisher`, `EditorSource`, `AnnotationSearch` | Stored fields → annotations |
@@ -179,10 +181,10 @@ Covered by `tests/Feature/` (`php artisan test`).
 
 ## Sample data
 
-- `manifests/{nid}.json`: the items. Their owners are set in `database/seeders/NodeSeeder.php`. `550555.json` and `574604.json` are Lychee's demo recordings, unchanged.
-- `manifests/files/{nid}/`: local copies of files a manifest names but can't be fetched from (the recordings' transcripts, which Lychee's demo serves from its dev server). The importer stores them on the site.
+- `manifests/{nid}.json`: the items. Their owners are set in `database/seeders/NodeSeeder.php`. `550555.json` and `574604.json` are Lychee's demo recordings with Welsh transcript tracks added.
+- `manifests/files/{nid}/`: the local English and Welsh transcripts for the recordings. The importer stores them on the site.
 - `manifests/collections/{nid}.json`: three collections: a title per language, a description, an owner and the items' nids.
-- `manifests/annotations/{nid}.json`: annotations on ten items, by different users. Between them they cover notes, tags, transcriptions, identifications (Wikidata) and links to other items; boxes, a polygon, whole images and time ranges; English-only and bilingual text. Those on the two recordings are Lychee's demo annotations (`annotations.json`), suggested by its RAMP prototype, with their AI generator and classifications; they were regrouped by creator, given draft ids and stripped of `creator`. Each file lists, per user, annotations written as Lychee sends them:
+- `manifests/annotations/{nid}.json`: annotations on ten items, by different users. Between them they cover notes, tags, transcriptions, identifications (Wikidata) and links to other items; boxes, a polygon, whole images and time ranges; English-only and bilingual text. Those on the two recordings are Lychee's demo annotations (`annotations.json`), suggested by its RAMP prototype, with their AI generator; they were regrouped by creator, given draft ids and stripped of `creator` and of their classifications ("Person", "Place"…), which Lychee doesn't write. Each file lists, per user, annotations written as Lychee sends them:
 
   ```json
   [

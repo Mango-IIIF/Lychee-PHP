@@ -151,7 +151,30 @@ final class NodeRepository
                     'field_cover_title' => $fields->cover['label'],
                 ]);
             }
-            foreach ($fields->transcripts as $delta => $transcript) {
+            $this->addTranscripts($nid, $ownerUid, $fields->transcripts);
+
+            return $this->load($nid) ?? throw new \LogicException('The item was not saved');
+        });
+    }
+
+    /** @param list<array{uri: string, langcode: string, label: string}> $transcripts */
+    public function addTranscripts(int $nid, int $ownerUid, array $transcripts): void
+    {
+        if ($transcripts === []) {
+            return;
+        }
+
+        $this->db->transaction(function () use ($nid, $ownerUid, $transcripts): void {
+            $this->db->table('node')->where('nid', $nid)->lockForUpdate()->first(['nid']);
+            $existing = $this->db->table('node__field_transcript')->where('entity_id', $nid)
+                ->pluck('field_transcript_langcode', 'delta')->all();
+            $delta = $existing === [] ? 0 : max(array_keys($existing)) + 1;
+
+            foreach ($transcripts as $transcript) {
+                if (in_array($transcript['langcode'], $existing, true)) {
+                    continue;
+                }
+
                 $this->db->table('node__field_transcript')->insert([
                     'entity_id' => $nid,
                     'delta' => $delta,
@@ -159,9 +182,9 @@ final class NodeRepository
                     'field_transcript_langcode' => $transcript['langcode'],
                     'field_transcript_label' => $transcript['label'],
                 ]);
+                $existing[$delta] = $transcript['langcode'];
+                $delta++;
             }
-
-            return $this->load($nid) ?? throw new \LogicException('The item was not saved');
         });
     }
 

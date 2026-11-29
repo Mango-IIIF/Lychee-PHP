@@ -8,38 +8,20 @@ use App\Account\AccountRepository;
 use App\Annotation\AnnotationStorage;
 use App\Node\Node;
 use App\Node\NodeRepository;
+use Pcw\Iiif\Presentation\Exception\MappingException;
 use Pcw\Iiif\Presentation\Input\PresentationInput;
-use Pcw\Iiif\Presentation\Mapping\FieldReader;
-use Pcw\Iiif\Presentation\Mapping\ManifestMapper;
-use Pcw\Iiif\Presentation\Mapping\MappingConfig;
+use Pcw\Iiif\Presentation\Mapping\HtmlSanitizer;
+use Pcw\Iiif\Presentation\Mapping\IsoDate;
 use Pcw\Iiif\Presentation\Mapping\PublishingIdStrategy;
-use Pcw\Iiif\Presentation\Mapping\Resolver\MapRightsResolver;
-use Pcw\Iiif\Presentation\Mapping\Resolver\RightsResult;
 use Pcw\Iiif\Presentation\Model\AnnotationPage;
 use Pcw\Iiif\Presentation\Model\Manifest;
-use Pcw\Iiif\Presentation\Model\Range;
+use Pcw\Iiif\Presentation\Model\ManifestReference;
 use Pcw\Iiif\Presentation\Value\LanguageMap;
+use Pcw\Iiif\Presentation\Value\MetadataEntry;
+use Pcw\Iiif\Presentation\Value\RequiredStatement;
 
 /**
- * An item's IIIF Presentation 3 manifest (tender WP1), mapped from its fields by php-iiif's
- * ManifestMapper. The field mapping is config() below:
- *
- *   title, body              label, summary (one value per translation: English and Welsh)
- *   field_creator            metadata "Creator", language-neutral
- *   field_date               metadata "Date", language-neutral, and navDate
- *   the owner                metadata "Contributed by"
- *   field_attribution        requiredStatement, in English, with the licence (field_licence, LICENCES) added
- *   field_media (each file)  a Canvas, …/canvas/{fid}: an image, sound or video (NodeMediaResolver)
- *   field_cover              audio: the accompanying and placeholder image; video: the poster
- *   field_transcript         the recording canvas's WebVTT transcripts, one per language, also
- *                            offered as downloads (WP4)
- *   the node page            homepage
- *
- * The mapper doesn't know about the saved table of contents or annotations, so build() adds those:
- *
- *   field_iiif_structures    structures: chapters or a table of contents (WP5)
- *   published annotations    a reference to …/annotations and the …/search service, only when
- *                            the item has some (WP2, WP7)
+ * Builds an item's IIIF Presentation 3 manifest from its node fields.
  */
 final class ItemManifestBuilder
 {
@@ -48,7 +30,7 @@ final class ItemManifestBuilder
         'creative-archive' => '<a href="https://www.peoplescollection.wales/help/copyright/creative-archive-licence">Creative Archive Licence</a>',
     ];
 
-    private readonly ManifestMapper $mapper;
+    private readonly HtmlSanitizer $html;
 
     public function __construct(
         private readonly PublishingIdStrategy $ids,
@@ -56,92 +38,138 @@ final class ItemManifestBuilder
         private readonly AnnotationStorage $annotations,
         private readonly PresentationInput $structuresInput,
         private readonly AccountRepository $accounts,
-        NodeMediaResolver $media,
+        private readonly ItemManifestMedia $media,
     ) {
-        $this->mapper = new ManifestMapper($ids, $this->config(), $media, rights: self::rights());
-    }
-
-    /**
-     * The mapper itself, which CollectionMapper uses for each member's reference.
-     */
-    public function mapper(): ManifestMapper
-    {
-        return $this->mapper;
+        $this->html = new HtmlSanitizer;
     }
 
     public function build(Node $node): Manifest
     {
-        $manifest = $this->mapper->mapTranslations($node->translations());
+        $manifest = Manifest::create($this->ids->manifest($node->nid));
+        $this->setLabel($manifest, $node);
+        $this->setSummary($manifest, $node);
+        $this->addMetadata($manifest, $node);
+        $this->setNavDate($manifest, $node);
+        $this->setAttribution($manifest, $node);
+        $manifest->addHomepage(url('/node/'.$node->nid), ['en' => 'Item page', 'cy' => 'Tudalen yr eitem']);
 
-        foreach ($this->structures($node, $manifest) as $range) {
-            $manifest->addStructure($range);
+        $cover = $this->media->cover($node);
+        $this->media->addCanvases($manifest, $node, $cover);
+        $this->media->addTranscripts($manifest, $node);
+        $thumbnail = $cover ?? ($manifest->getItems()[0]->getThumbnails()[0] ?? null);
+        if ($thumbnail !== null) {
+            $manifest->addThumbnail($thumbnail);
         }
 
-        // Nothing to point at, or search, until an annotation is published.
-        if ($this->annotations->hasPublished($node->nid)) {
-            // Referenced, written as {id, type}: viewers fetch the page from its own URL.
-            $manifest->addAnnotationPage(AnnotationPage::create($this->ids->annotationPage($node->nid, UriScheme::ANNOTATIONS_PAGE))->referenced());
-            $manifest->setSearchService($this->ids->search($node->nid));
-        }
+        $this->addStructures($manifest, $node);
+        $this->addPublishedAnnotations($manifest, $node);
 
         return $manifest;
     }
 
-    /**
-     * How the item's fields become the manifest. (In Drupal this could live in config, loaded with
-     * MappingConfig::fromArray(), apart from the callbacks.)
-     */
-    private function config(): MappingConfig
+    public function buildReference(Node $node): ManifestReference
     {
-        // Untranslated fields (translatable: false) are read once, not repeated under every language:
-        // names and dates as language-neutral ("none"), the credit line as the English it is in.
-        return MappingConfig::create()
-            ->defaultLanguage('en')
-            ->label('title')
-            ->summary('body')
-            ->metadata('field_creator', label: ['en' => 'Creator', 'cy' => 'Crëwr'], translatable: false)
-            ->metadata('field_date', label: ['en' => 'Date', 'cy' => 'Dyddiad'], translatable: false)
-            ->metadata(function (array $entity): ?string {
-                return $this->accounts->load((int) FieldReader::string($entity, 'uid', 'target_id'))?->name;
-            }, label: ['en' => 'Contributed by', 'cy' => 'Cyfrannwyd gan'], translatable: false)
-            ->requiredStatement(['en' => 'Attribution', 'cy' => 'Priodoliad'], ['en' => 'field_attribution'], translatable: false)
-            ->navDate('field_date')
-            ->homepage(static fn (array $entity): array => [[
-                'id' => url('/node/' . FieldReader::string($entity, 'nid')),
-                'label' => ['en' => 'Item page', 'cy' => 'Tudalen yr eitem'],
-            ]])
-            ->canvases('field_media')
-            ->coverImage('field_cover')
-            ->coverImageAsPlaceholder(true)
-            ->transcripts('field_transcript', for: 'field_media', downloads: true);
+        $reference = ManifestReference::create($this->ids->manifest($node->nid));
+        $this->setLabel($reference, $node);
+        $this->setNavDate($reference, $node);
+        $thumbnail = $this->media->cover($node) ?? $this->media->firstCanvasThumbnail($node);
+        if ($thumbnail !== null) {
+            $reference->addThumbnail($thumbnail);
+        }
+
+        return $reference;
     }
 
-    /**
-     * field_licence => rights. None of the licences has a Creative Commons or RightsStatements.org
-     * URI, so each is a statement added to the requiredStatement.
-     */
-    private static function rights(): MapRightsResolver
+    private function setLabel(Manifest|ManifestReference $resource, Node $node): void
     {
-        return MapRightsResolver::fromField('field_licence', array_map(
-            static fn (string $html): RightsResult => RightsResult::statement(LanguageMap::from(['en' => $html])),
-            self::LICENCES,
+        $label = LanguageMap::from($node->title)->map($this->html->toPlainText(...));
+        if (! $label->isEmpty()) {
+            $resource->setLabel($label);
+        } elseif ($resource instanceof Manifest) {
+            throw new MappingException('Manifest has no label in title');
+        }
+    }
+
+    private function setSummary(Manifest $manifest, Node $node): void
+    {
+        $descriptions = array_intersect_key($node->body, $node->title);
+        $summary = LanguageMap::from($descriptions)->map($this->html->toPlainText(...));
+        if (! $summary->isEmpty()) {
+            $manifest->setSummary($summary);
+        }
+    }
+
+    private function addMetadata(Manifest $manifest, Node $node): void
+    {
+        $creator = $this->html->toPlainText($node->creator ?? '');
+        if ($creator !== '') {
+            $manifest->addMetadata(MetadataEntry::create(['en' => 'Creator', 'cy' => 'Crëwr'], $creator));
+        }
+
+        $date = $this->html->toPlainText($node->date ?? '');
+        if ($date !== '') {
+            $manifest->addMetadata(MetadataEntry::create(['en' => 'Date', 'cy' => 'Dyddiad'], $date));
+        }
+
+        $account = $this->accounts->load($node->ownerUid);
+        $contributor = $this->html->toPlainText($account?->name ?? '');
+        if ($contributor !== '') {
+            $manifest->addMetadata(MetadataEntry::create(['en' => 'Contributed by', 'cy' => 'Cyfrannwyd gan'], $contributor));
+        }
+    }
+
+    private function setNavDate(Manifest|ManifestReference $resource, Node $node): void
+    {
+        $navDate = IsoDate::toNavDate($node->date);
+        if ($navDate !== null) {
+            $resource->setNavDate($navDate);
+        }
+    }
+
+    private function setAttribution(Manifest $manifest, Node $node): void
+    {
+        $credit = $this->html->sanitizeIfMarkup($node->attribution ?? '');
+        $licence = self::LICENCES[$node->licence ?? ''] ?? null;
+        if ($credit === '' && $licence === null) {
+            return;
+        }
+
+        // Sanitize the combined HTML so a plain credit and a licence link render together.
+        $value = $licence === null ? $credit : $this->html->sanitize($credit.' '.$licence);
+        $manifest->setRequiredStatement(RequiredStatement::create(
+            ['en' => 'Attribution', 'cy' => 'Priodoliad'],
+            ['en' => $value],
         ));
     }
 
     /**
      * The saved table of contents as Ranges, checked against this manifest's canvases again in
      * case a file has been removed since it was saved.
-     *
-     * @return list<Range>
      */
-    private function structures(Node $node, Manifest $manifest): array
+    private function addStructures(Manifest $manifest, Node $node): void
     {
         $saved = $this->nodes->structures($node);
         if ($saved === null || $saved === []) {
-            return [];
+            return;
         }
-        $result = $this->structuresInput->structures($saved, $manifest);
 
-        return $result->isValid() && is_array($result->resource) ? array_values($result->resource) : [];
+        $result = $this->structuresInput->structures($saved, $manifest);
+        if ($result->isValid() && is_array($result->resource)) {
+            foreach ($result->resource as $range) {
+                $manifest->addStructure($range);
+            }
+        }
+    }
+
+    private function addPublishedAnnotations(Manifest $manifest, Node $node): void
+    {
+        if (! $this->annotations->hasPublished($node->nid)) {
+            return;
+        }
+
+        // Viewers fetch the referenced annotation page from its own URL.
+        $page = AnnotationPage::create($this->ids->annotationPage($node->nid, UriScheme::ANNOTATIONS_PAGE));
+        $manifest->addAnnotationPage($page->referenced());
+        $manifest->setSearchService($this->ids->search($node->nid));
     }
 }

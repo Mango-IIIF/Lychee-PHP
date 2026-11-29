@@ -13,12 +13,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Person",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-574604/canvas/video#t=0,846.64",
@@ -43,12 +37,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.wikidata.org/wiki/Q1065",
@@ -83,12 +71,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Collection item",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.peoplescollection.wales/items/574604",
@@ -130,12 +112,6 @@
                         "purpose": "tagging"
                     },
                     {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
-                    },
-                    {
                         "id": "https://www.wikidata.org/wiki/Q222595",
                         "type": "Text",
                         "format": "text/html",
@@ -168,12 +144,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Place",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.wikidata.org/wiki/Q26",
@@ -215,12 +185,6 @@
                         "purpose": "tagging"
                     },
                     {
-                        "type": "TextualBody",
-                        "value": "Place",
-                        "purpose": "classifying",
-                        "format": "text/plain"
-                    },
-                    {
                         "id": "https://www.wikidata.org/wiki/Q225",
                         "type": "Text",
                         "format": "text/html",
@@ -253,12 +217,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-574604/canvas/video#t=655.57,678.79",
@@ -288,12 +246,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-574604/canvas/video#t=188.03,194.61",
@@ -318,12 +270,6 @@
                         "format": "text/plain",
                         "language": "en",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Place",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.wikidata.org/wiki/Q25",

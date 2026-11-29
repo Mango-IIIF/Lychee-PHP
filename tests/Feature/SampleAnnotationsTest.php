@@ -48,15 +48,15 @@ final class SampleAnnotationsTest extends TestCase
         self::assertSame('http://localhost:8080/node/3026556', $link['body'][1]['source']['id']);
     }
 
-    public function testAiSuggestedAnnotationsOnARecordingKeepTheirGeneratorClassificationAndTimeRange(): void
+    public function testAiSuggestedAnnotationsOnARecordingKeepTheirGeneratorAndTimeRange(): void
     {
         $tag = collect($this->getJson('/iiif/3/item/574604/annotations')->json('items'))
             ->firstWhere(fn (array $a): bool => ($a['body'][0]['value'] ?? null) === 'British Army');
 
         self::assertSame(['type' => 'Software', 'name' => 'RAMP prototype: machine-generated draft, unreviewed'], $tag['generator']);
-        self::assertSame(['tagging', 'classifying'], [$tag['body'][0]['purpose'], $tag['body'][1]['purpose']]);
-        self::assertSame('Concept', $tag['body'][1]['value']);
-        self::assertSame(['id' => 'https://www.wikidata.org/wiki/Q222595', 'type' => 'Text', 'format' => 'text/html'], $tag['body'][2]['source']);
+        self::assertSame('tagging', $tag['body'][0]['purpose']);
+        self::assertSame(['id' => 'https://www.wikidata.org/wiki/Q222595', 'type' => 'Text', 'format' => 'text/html'], $tag['body'][1]['source']);
+        self::assertCount(2, $tag['body']);
         self::assertSame($this->canvasUri(self::VIDEO), $tag['target']['source']['id']);
         self::assertSame('t=54.04,115.34', $tag['target']['selector']['value']);
         // Credited to the user the sample names (user 1203 in Lychee's demo data).

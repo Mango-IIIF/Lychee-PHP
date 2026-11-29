@@ -193,6 +193,15 @@
       }
     },
     {
+      "id": "http://localhost:5173/iiif-pcw-550555/transcript-cy.vtt",
+      "type": "Text",
+      "format": "text/vtt",
+      "language": "cy",
+      "label": {
+        "cy": ["Trawsgrifiad Cymraeg (cyfieithiad peirianyddol, heb ei adolygu)"]
+      }
+    },
+    {
       "id": "http://localhost:5173/iiif-pcw-550555/transcript-en.txt",
       "type": "Text",
       "format": "text/plain",
@@ -357,6 +366,15 @@
               "English transcript (machine generated, unreviewed)"
             ]
           }
+        },
+        {
+          "id": "http://localhost:5173/iiif-pcw-550555/transcript-cy.vtt",
+          "type": "Text",
+          "format": "text/vtt",
+          "language": "cy",
+          "label": {
+            "cy": ["Trawsgrifiad Cymraeg (cyfieithiad peirianyddol, heb ei adolygu)"]
+          }
         }
       ],
       "annotations": [
@@ -369,15 +387,27 @@
               "type": "Annotation",
               "motivation": "supplementing",
               "body": {
-                "id": "http://localhost:5173/iiif-pcw-550555/transcript-en.vtt",
-                "type": "Text",
-                "format": "text/vtt",
-                "language": "en",
-                "label": {
-                  "en": [
-                    "English transcript (machine generated, unreviewed)"
-                  ]
-                }
+                "type": "Choice",
+                "items": [
+                  {
+                    "id": "http://localhost:5173/iiif-pcw-550555/transcript-en.vtt",
+                    "type": "Text",
+                    "format": "text/vtt",
+                    "language": "en",
+                    "label": {
+                      "en": ["English transcript (machine generated, unreviewed)"]
+                    }
+                  },
+                  {
+                    "id": "http://localhost:5173/iiif-pcw-550555/transcript-cy.vtt",
+                    "type": "Text",
+                    "format": "text/vtt",
+                    "language": "cy",
+                    "label": {
+                      "cy": ["Trawsgrifiad Cymraeg (cyfieithiad peirianyddol, heb ei adolygu)"]
+                    }
+                  }
+                ]
               },
               "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio"
             }

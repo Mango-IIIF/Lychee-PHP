@@ -68,8 +68,6 @@ final class AnnotationFields
     // Written by AI tools such as Lychee's RAMP prototype (php-iiif: "Importing RAMP suggestions").
     /** The AI model or tool that suggested the whole annotation (its `generator`). */
     public const ANNOTATION_GENERATOR = 'field_annotation_generator';
-    /** What kind of thing a tag is, e.g. "Person", "Place" (a body with purpose "classifying"). */
-    public const CLASSIFICATION = 'field_classification';
     /** The main text's explicit `purpose`, e.g. "tagging". */
     public const BODY_PURPOSE = 'field_body_purpose';
 
@@ -93,7 +91,6 @@ final class AnnotationFields
         self::GENERATOR => ['value'],
         self::RESOURCE => ['uri', 'title_en', 'title_cy', 'generator', 'manifest', 'format'],
         self::ANNOTATION_GENERATOR => ['value'],
-        self::CLASSIFICATION => ['value'],
         self::BODY_PURPOSE => ['value'],
     ];
 
@@ -134,7 +131,8 @@ final class AnnotationFields
             // A linked page (e.g. a Wikidata page, rather than an entity URI) is a Text resource.
             ->resourceFormat("$resource.format")
             ->annotationGenerator(self::ANNOTATION_GENERATOR)
-            ->classification(self::CLASSIFICATION)
+            // No classification field: Lychee doesn't write "classifying" bodies (e.g. "Person"
+            // on a tag), so the parser refuses an annotation that has one.
             ->bodyPurpose(self::BODY_PURPOSE)
             // AI-suggested tags and links can have a label, and a link can say what it is.
             ->rule(Motivation::Tagging, AnnotationMappingConfig::OPTIONAL_ONE, AnnotationMappingConfig::REQUIRED_ONE, AnnotationMappingConfig::OPTIONAL_ONE)

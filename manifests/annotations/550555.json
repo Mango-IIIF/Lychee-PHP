@@ -17,12 +17,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Person",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=0,3282.385"
@@ -42,12 +36,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=422,565"
@@ -67,12 +55,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=1141,1427"
@@ -92,12 +74,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=2517,2778"
@@ -117,12 +93,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Collection item",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.lleisiaumenywodffatri.cymru/uploads/VSW065.2.pdf",
@@ -157,12 +127,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=0,3282.385"
@@ -182,12 +146,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=565,800"
@@ -207,12 +165,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=1427,1640"
@@ -232,12 +184,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=2778,3025"
@@ -257,12 +203,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Collection item",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.peoplescollection.wales/items/550555",
@@ -299,12 +239,6 @@
                         "purpose": "tagging"
                     },
                     {
-                        "type": "TextualBody",
-                        "value": "Place",
-                        "purpose": "classifying",
-                        "format": "text/plain"
-                    },
-                    {
                         "id": "https://www.wikidata.org/wiki/Q2472406",
                         "type": "Text",
                         "format": "text/html",
@@ -334,12 +268,6 @@
                         "purpose": "tagging"
                     },
                     {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
-                    },
-                    {
                         "id": "https://www.wikidata.org/wiki/Q20825828",
                         "type": "Text",
                         "format": "text/html",
@@ -367,12 +295,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=1640,2030"
@@ -392,12 +314,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=3025,3282.385"
@@ -422,12 +338,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=190,422"
@@ -447,12 +357,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=990,1141"
@@ -472,12 +376,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Concept",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     }
                 ],
                 "target": "http://localhost:5173/iiif-pcw-550555/canvas/audio#t=2030,2260"
@@ -497,12 +395,6 @@
                         "language": "en",
                         "format": "text/plain",
                         "purpose": "tagging"
-                    },
-                    {
-                        "type": "TextualBody",
-                        "value": "Collection item",
-                        "purpose": "classifying",
-                        "format": "text/plain"
                     },
                     {
                         "id": "https://www.peoplescollection.wales/items/550561",
