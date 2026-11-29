@@ -26,13 +26,13 @@
   </nav>
 
   <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-    <div>
+    <div class="min-w-0 flex-grow-1">
       <h1 class="h3 mb-0">{{ $node->label() }}</h1>
       @if (isset($node->title['cy']) && $node->title['cy'] !== $node->label())
         <p class="lead mb-0" lang="cy">{{ $node->title['cy'] }}</p>
       @endif
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 flex-shrink-0">
       @if ($canAnnotate)
         <a class="btn btn-primary" href="/node/{{ $node->nid }}/annotate">Add an annotation <span lang="cy">/ Ychwanegu anodiad</span></a>
       @elseif (!auth()->check() && $node->allowsAnnotations)

@@ -46,8 +46,8 @@ final class HttpTest extends TestCase
     public function testMangoShowsARecordingWithTheAvLayoutAndAnImageWithout(): void
     {
         $recording = static fn (array $av): array => ['theme' => 'light', 'language' => 'en', 'header' => ['showBrand' => false, 'showTitle' => false],
-            'av' => ['layout' => 'stacked', 'panels' => ['chapters' => true, 'metadata' => false, 'search' => false], 'showAudioArtwork' => false, ...$av]];
-        $fixedHeight = 'style="display: block; height: min(75vh, 800px)"';
+            'av' => ['layout' => 'stacked', 'panels' => ['chapters' => true, 'metadata' => false], 'showAudioArtwork' => false, ...$av]];
+        $fixedHeight = 'style="display: block; --mango-viewer-height: min(75vh, 800px);"';
 
         // Audio: Mango sizes itself to the player and its open tab.
         $this->get('/node/550555')->assertOk()
@@ -160,12 +160,18 @@ final class HttpTest extends TestCase
 
     public function testARejectedNodeFormChangesNothing(): void
     {
+        $submitted = $this->castleChangeset(deleted: ['https://example.org/not-ours']);
         $this->signIn(self::RHYS)->post('/node/445580/edit', [
             'title_en' => 'Should not stick',
-            'changeset_json' => json_encode($this->castleChangeset(deleted: ['https://example.org/not-ours'])),
+            'changeset_json' => json_encode($submitted),
         ])->assertStatus(422)->assertSee('Changes not saved');
 
         $this->get('/')->assertSee('Aberystwyth Castle, January 2015')->assertDontSee('Should not stick');
+
+        // Returning to the edit form restores the uncommitted title and changeset.
+        $this->signIn(self::RHYS)->get('/node/445580/edit')->assertOk()
+            ->assertSee('Should not stick')
+            ->assertSee('"initialChangeset":', false);
     }
 
     public function testSubmissionsAreOnlyShownToTheirAuthorAndModerators(): void

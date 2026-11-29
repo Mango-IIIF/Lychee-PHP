@@ -179,6 +179,37 @@ final class ChangesetServiceTest extends TestCase
         self::assertSame(409, $this->rejected(self::JANE, deleted: [$id])->httpStatus());
     }
 
+    public function testUpdatingOrDeletingWithAStaleExpectedModifiedTimestampIsAConflict(): void
+    {
+        $id = $this->createAs(self::JANE, publish: true);
+        $published = $this->publishedPage()['items'][0];
+        $currentVersion = $published['modified'] ?? $published['created'];
+
+        // Matching timestamp succeeds.
+        $matching = new Changeset(
+            $this->manifest,
+            updated: [$this->comment($id, 'Fresh edit')],
+            expectedModified: [$id => $currentVersion],
+        );
+        app(ChangesetService::class)->save($matching, $this->castle, $this->user(self::JANE));
+
+        // Stale timestamp fails with 409 Conflict on both update and delete.
+        $staleTimestamp = '2020-01-01T00:00:00Z';
+        $staleUpdate = new Changeset(
+            $this->manifest,
+            updated: [$this->comment($id, 'Stale overwrite')],
+            expectedModified: [$id => $staleTimestamp],
+        );
+        self::assertSame(409, $this->rejectedChangeset($staleUpdate, $this->castle, self::JANE)->httpStatus());
+
+        $staleDelete = new Changeset(
+            $this->manifest,
+            deleted: [$id],
+            expectedModified: [$id => $staleTimestamp],
+        );
+        self::assertSame(409, $this->rejectedChangeset($staleDelete, $this->castle, self::JANE)->httpStatus());
+    }
+
     public function testNewAnnotationsMustHaveADraftId(): void
     {
         self::assertSame(422, $this->rejected(self::JANE, created: [$this->comment(self::BASE . '/iiif/3/item/445580/annotation/77')])->httpStatus());

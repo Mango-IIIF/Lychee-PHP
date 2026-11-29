@@ -33,7 +33,7 @@
   </div>
 
   <div class="border">
-    <mango-viewer mode="viewer" manifest-id="{{ $collectionUrl }}" config='{"theme":"light","language":"en"}' style="display: block; height: min(75vh, 800px)"></mango-viewer>
+    <mango-viewer mode="viewer" manifest-id="{{ $collectionUrl }}" config='{"theme":"light","language":"en"}' style="display: block; --mango-viewer-height: min(75vh, 800px);"></mango-viewer>
   </div>
   <script type="module" src="/vendor/mango/mango-viewer-element.js"></script>
 @endsection

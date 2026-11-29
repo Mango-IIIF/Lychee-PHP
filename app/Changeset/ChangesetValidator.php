@@ -69,10 +69,10 @@ final class ChangesetValidator
             $operations[] = $this->collect($errors, fn (): Operation => $this->planCreate($annotation, "created[$index]", $node, $manifest, $account));
         }
         foreach ($changeset->updated as $index => $annotation) {
-            $operations[] = $this->collect($errors, fn (): Operation => $this->planUpdate($annotation, "updated[$index]", $node, $manifest, $account));
+            $operations[] = $this->collect($errors, fn (): Operation => $this->planUpdate($annotation, "updated[$index]", $node, $manifest, $account, $changeset->expectedModified));
         }
         foreach ($changeset->deleted as $index => $id) {
-            $operations[] = $this->collect($errors, fn (): Operation => $this->planDelete($id, "deleted[$index]", $node, $account));
+            $operations[] = $this->collect($errors, fn (): Operation => $this->planDelete($id, "deleted[$index]", $node, $account, $changeset->expectedModified));
         }
         $structures = $this->collect($errors, fn (): ?array => $this->planStructures($changeset, $node, $manifest, $account));
 
@@ -98,7 +98,10 @@ final class ChangesetValidator
         return Operation::create($draftId, $uuid, $this->toFields('created', $draftId, $annotation, $node, $manifest));
     }
 
-    private function planUpdate(mixed $annotation, string $ref, Node $node, Manifest $manifest, Account $account): Operation
+    /**
+     * @param array<string, string> $expectedModified
+     */
+    private function planUpdate(mixed $annotation, string $ref, Node $node, Manifest $manifest, Account $account, array $expectedModified = []): Operation
     {
         $annotation = self::object($annotation, 'updated', $ref);
         $id = is_string($annotation['id'] ?? null) ? $annotation['id'] : $ref;
@@ -106,11 +109,15 @@ final class ChangesetValidator
         if (!$this->access->canUpdate($account, $node, $stored)) {
             throw ChangesetRejected::because(ChangesetError::forbidden('updated', $id, 'You may not edit this annotation: only its creator, the item\'s owner or an admin may'));
         }
+        $this->checkExpectedVersion('updated', $id, $stored, $expectedModified);
 
         return Operation::update($id, AnnotationFields::idOf($stored), $this->toFields('updated', $id, $annotation, $node, $manifest));
     }
 
-    private function planDelete(mixed $id, string $ref, Node $node, Account $account): Operation
+    /**
+     * @param array<string, string> $expectedModified
+     */
+    private function planDelete(mixed $id, string $ref, Node $node, Account $account, array $expectedModified = []): Operation
     {
         if (!is_string($id) || $id === '') {
             throw ChangesetRejected::because(ChangesetError::invalid('deleted', $ref, 'Deleted annotations are listed by their id'));
@@ -119,8 +126,31 @@ final class ChangesetValidator
         if (!$this->access->canDelete($account, $node, $stored)) {
             throw ChangesetRejected::because(ChangesetError::forbidden('deleted', $id, 'You may not delete this annotation: only its creator, the item\'s owner or an admin may'));
         }
+        $this->checkExpectedVersion('deleted', $id, $stored, $expectedModified);
 
         return Operation::delete($id, AnnotationFields::idOf($stored));
+    }
+
+    /**
+     * Optimistic concurrency check: if the editor reported the version timestamp it loaded for
+     * this annotation, refuse the write with 409 Conflict when the stored entity has moved on.
+     *
+     * @param array<string, mixed> $stored
+     * @param array<string, string> $expectedModified
+     */
+    private function checkExpectedVersion(string $scope, string $id, array $stored, array $expectedModified): void
+    {
+        if (!array_key_exists($id, $expectedModified)) {
+            return;
+        }
+        $expected = AnnotationParser::parseTimestamp($expectedModified[$id]);
+        if ($expected === null) {
+            throw ChangesetRejected::because(ChangesetError::invalid($scope, $id, 'expectedModified must be a valid ISO-8601 timestamp', 'expectedModified'));
+        }
+        $current = $this->mapper->timestamp($stored);
+        if ($current !== null && $current->getTimestamp() !== $expected->getTimestamp()) {
+            throw ChangesetRejected::because(ChangesetError::conflict($scope, $id, 'This annotation was changed by someone else since you loaded the page; reload and try again'));
+        }
     }
 
     /**

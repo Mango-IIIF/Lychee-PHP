@@ -61,12 +61,21 @@ final class AnnotateController extends Controller
     private function page(Request $request, Node $node, string $mode): View
     {
         $account = self::account($request);
+        $pending = $mode === self::MODE_NODE_FORM ? $request->session()->pull("pending_edit.{$node->nid}") : null;
+        $formValues = [
+            'title_en' => is_array($pending) && is_string($pending['title_en'] ?? null) ? $pending['title_en'] : ($node->title['en'] ?? ''),
+            'title_cy' => is_array($pending) && is_string($pending['title_cy'] ?? null) ? $pending['title_cy'] : ($node->title['cy'] ?? ''),
+            'allow_annotations' => is_array($pending) && is_bool($pending['allow_annotations'] ?? null) ? $pending['allow_annotations'] : $node->allowsAnnotations,
+            'revision_log' => is_array($pending) && is_string($pending['revision_log'] ?? null) ? $pending['revision_log'] : '',
+        ];
+        $initialChangeset = is_array($pending) && is_array($pending['changeset'] ?? null) ? $pending['changeset'] : null;
 
         return view('annotate', [
             'node' => $node,
             'mode' => $mode,
             'canEdit' => $this->access->canEditNode($account, $node),
             'moderated' => $this->access->stateAfterChange($account) === ModerationState::Pending,
+            'formValues' => $formValues,
             // Like drupalSettings: read by public/assets/annotate.js.
             'settings' => [
                 'mode' => $mode,
@@ -75,9 +84,13 @@ final class AnnotateController extends Controller
                 // The editor opens the public manifest, which the changeset names.
                 'manifestUrl' => $this->ids->manifest($node->nid),
                 'saveLabel' => $mode === self::MODE_NODE_FORM ? 'Save' : 'Submit changes',
+                ...($initialChangeset !== null ? ['initialChangeset' => $initialChangeset] : []),
                 'editor' => [
                     'theme' => 'light',
                     'language' => 'en',
+                    // The page already renders the item's heading, so hide Lychee's duplicate brand & title.
+                    'header' => ['showBrand' => false, 'showTitle' => false],
+                    ...($node->mediaType === 'audio' ? ['av' => ['showAudioArtwork' => false]] : []),
                     'annotations' => [
                         'languages' => AnnotationFields::LANGUAGES,
                         'mediaType' => $node->mediaType,

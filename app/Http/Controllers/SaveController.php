@@ -89,7 +89,15 @@ final class SaveController extends Controller
                 $this->changesets->save($changeset, $node, $account),
             ]);
         } catch (ChangesetRejected $rejected) {
-            return response()->view('rejected', ['node' => $node, 'problems' => $rejected->errors], $rejected->httpStatus());
+            $request->session()->put("pending_edit.{$node->nid}", [
+                'title_en' => (string) $request->input('title_en', ''),
+                'title_cy' => (string) $request->input('title_cy', ''),
+                'allow_annotations' => $request->boolean('allow_annotations'),
+                'revision_log' => (string) $request->input('revision_log', ''),
+                'changeset' => is_array($raw) ? $raw : null,
+            ]);
+
+            return response()->view('rejected', ['node' => $node, 'problems' => $rejected->errors, 'canRestore' => is_array($raw)], $rejected->httpStatus());
         }
         $id = $this->submissions->add(AnnotateController::MODE_NODE_FORM, $node, $account, $raw, $result, $this->publishedPage($node), $vid);
 

@@ -20,6 +20,7 @@ final class Changeset
      * @param list<mixed> $updated annotations with the ids the site gave them
      * @param list<mixed> $deleted ids
      * @param list<mixed>|null $structures the whole table of contents, when it changed
+     * @param array<string, string> $expectedModified optional base timestamps keyed by annotation id
      */
     public function __construct(
         public readonly string $manifestId,
@@ -28,6 +29,7 @@ final class Changeset
         public readonly array $deleted = [],
         public readonly bool $structuresChanged = false,
         public readonly ?array $structures = null,
+        public readonly array $expectedModified = [],
     ) {
     }
 
@@ -52,6 +54,21 @@ final class Changeset
         if ($structures !== null && !(is_array($structures) && array_is_list($structures))) {
             $errors[] = ChangesetError::invalid('changeset', null, '"structures" must be a list of Ranges', 'structures');
         }
+        $expectedModified = [];
+        if (isset($data['expectedModified'])) {
+            $rawExpected = $data['expectedModified'];
+            if (!is_array($rawExpected) || ($rawExpected !== [] && array_is_list($rawExpected))) {
+                $errors[] = ChangesetError::invalid('changeset', null, '"expectedModified" must be an object mapping annotation ids to timestamps', 'expectedModified');
+            } else {
+                foreach ($rawExpected as $id => $timestamp) {
+                    if (!is_string($id) || $id === '' || !is_string($timestamp) || trim($timestamp) === '') {
+                        $errors[] = ChangesetError::invalid('changeset', is_string($id) ? $id : null, '"expectedModified" entries must map annotation ids to non-empty timestamps', 'expectedModified');
+                    } else {
+                        $expectedModified[$id] = trim($timestamp);
+                    }
+                }
+            }
+        }
         if ($errors !== []) {
             throw new ChangesetRejected($errors);
         }
@@ -63,6 +80,7 @@ final class Changeset
             deleted: $data['deleted'] ?? [],
             structuresChanged: ($data['structuresChanged'] ?? false) === true,
             structures: $structures,
+            expectedModified: $expectedModified,
         );
     }
 }

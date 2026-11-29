@@ -19,8 +19,10 @@
 
   <div class="alert alert-danger">
     <h1 class="h5 alert-heading">Changes not saved</h1>
-    Nothing was saved, including the titles, the annotation setting and the log message. Lychee can't yet load a changeset back
-    into the editor, so the annotation edits from this session are lost.
+    Nothing was saved, including the titles, the annotation setting and the log message.
+    @if (!empty($canRestore))
+      Return to the form to restore your uncommitted edits and fix the problems below.
+    @endif
   </div>
 
   <table class="table table-sm table-bordered align-middle">

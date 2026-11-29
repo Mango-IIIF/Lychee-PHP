@@ -2464,12 +2464,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Mango-IIIF/php-iiif.git",
-                "reference": "72b2a9c30fc902704816f9f674dfc976a7c61af2"
+                "reference": "28a61092679d1d11d3ba7c961b52a7a50ce84372"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Mango-IIIF/php-iiif/zipball/72b2a9c30fc902704816f9f674dfc976a7c61af2",
-                "reference": "72b2a9c30fc902704816f9f674dfc976a7c61af2",
+                "url": "https://api.github.com/repos/Mango-IIIF/php-iiif/zipball/28a61092679d1d11d3ba7c961b52a7a50ce84372",
+                "reference": "28a61092679d1d11d3ba7c961b52a7a50ce84372",
                 "shasum": ""
             },
             "require": {
@@ -2541,7 +2541,7 @@
                 "source": "https://github.com/Mango-IIIF/php-iiif/tree/main",
                 "issues": "https://github.com/Mango-IIIF/php-iiif/issues"
             },
-            "time": "2026-11-29T09:20:32+00:00"
+            "time": "2026-11-29T15:04:24+00:00"
         },
         {
             "name": "phpoption/phpoption",

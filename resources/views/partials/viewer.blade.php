@@ -17,13 +17,13 @@
           'header' => ['showBrand' => false, 'showTitle' => false],
           'av' => [
               'layout' => 'stacked',
-              'panels' => ['chapters' => true, 'metadata' => false, 'search' => false],
+              'panels' => ['chapters' => true, 'metadata' => false],
               'showAudioArtwork' => false,
               ...($node->mediaType === 'audio' ? ['height' => 'auto', 'maxPanelHeight' => '480px'] : []),
           ],
       ];
   }
-  $height = $node->mediaType === 'audio' ? '' : ' height: min(75vh, 800px)';
+  $height = $node->mediaType === 'audio' ? '' : ' --mango-viewer-height: min(75vh, 800px);';
 @endphp
 
 <div class="border mb-3">

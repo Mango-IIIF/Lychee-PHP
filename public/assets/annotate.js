@@ -27,6 +27,9 @@ let submitting = false;
 editor.config = JSON.stringify(settings.editor);
 editor.manifestId = settings.manifestUrl;
 editor.addEventListener('changesetChange', (event) => showChangeset(event.detail));
+if (settings.initialChangeset && typeof editor.setChangeset === 'function') {
+  editor.setChangeset(settings.initialChangeset);
+}
 
 // Warn before leaving with unsaved changes.
 window.addEventListener('beforeunload', (event) => {

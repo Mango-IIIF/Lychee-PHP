@@ -47,21 +47,21 @@
       <div class="row g-3 mb-3">
         <div class="col-md-6">
           <label for="title-en" class="form-label">Title (English)</label>
-          <input id="title-en" name="title_en" type="text" class="form-control" value="{{ $node->title['en'] ?? '' }}" required />
+          <input id="title-en" name="title_en" type="text" class="form-control" value="{{ $formValues['title_en'] }}" required />
         </div>
         <div class="col-md-6">
           <label for="title-cy" class="form-label">Teitl (Cymraeg)</label>
-          <input id="title-cy" name="title_cy" type="text" class="form-control" value="{{ $node->title['cy'] ?? '' }}" lang="cy" />
+          <input id="title-cy" name="title_cy" type="text" class="form-control" value="{{ $formValues['title_cy'] }}" lang="cy" />
         </div>
         <div class="col-md-6">
           <div class="form-check">
-            <input id="allow-annotations" name="allow_annotations" type="checkbox" value="1" class="form-check-input" @checked($node->allowsAnnotations) />
+            <input id="allow-annotations" name="allow_annotations" type="checkbox" value="1" class="form-check-input" @checked($formValues['allow_annotations']) />
             <label for="allow-annotations" class="form-check-label">Let anyone with an account annotate this item</label>
           </div>
         </div>
         <div class="col-md-6">
           <label for="revision-log" class="form-label">Revision log message</label>
-          <input id="revision-log" name="revision_log" type="text" class="form-control" value="" />
+          <input id="revision-log" name="revision_log" type="text" class="form-control" value="{{ $formValues['revision_log'] }}" />
         </div>
       </div>
 
