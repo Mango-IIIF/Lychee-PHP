@@ -1,0 +1,95 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:1ef7647d-feb5-4c2b-a316-1363eea8f4c5",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": {
+                    "type": "Choice",
+                    "items": [
+                        {
+                            "type": "TextualBody",
+                            "value": "snow",
+                            "format": "text/plain",
+                            "language": "en"
+                        },
+                        {
+                            "type": "TextualBody",
+                            "value": "eira",
+                            "format": "text/plain",
+                            "language": "cy"
+                        }
+                    ]
+                },
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/1944826.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:4c68a493-1125-44f4-8868-fa8a016d17e7",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "The Old Farm"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "The Old Farm buildings, where staff and overnight visitors to the island stay.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1944826.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:1781,149,2199,1841"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1,
+        "annotations": [
+            {
+                "id": "urn:uuid:3b6aec69-4742-40f6-9cad-a105e74d2057",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q1351810",
+                        "label": {
+                            "en": [
+                                "Skomer Island"
+                            ],
+                            "cy": [
+                                "Ynys Sgomer"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/1944826.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "lychee-php",
+  "private": true,
+  "description": "Front-end packages: the Lychee annotation editor, the Mango viewer and Bootstrap, put in public/vendor by `npm run build`.",
+  "scripts": {
+    "build": "rm -rf public/vendor && mkdir -p public/vendor && cp -R node_modules/@mango-iiif/lychee/src/dist public/vendor/lychee && cp -R node_modules/@mango-iiif/iiif-viewer/src/dist public/vendor/mango && cp -R node_modules/bootstrap/dist public/vendor/bootstrap"
+  },
+  "dependencies": {
+    "@mango-iiif/iiif-viewer": "^0.10.1",
+    "@mango-iiif/lychee": "^0.5.5",
+    "bootstrap": "^5.3.9"
+  }
+}

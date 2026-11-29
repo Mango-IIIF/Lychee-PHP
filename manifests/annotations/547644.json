@@ -1,0 +1,98 @@
+[
+    {
+        "uid": 99,
+        "annotations": [
+            {
+                "id": "urn:uuid:6f0ec796-627e-47c6-9757-18a351580664",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "Choice",
+                    "items": [
+                        {
+                            "type": "TextualBody",
+                            "value": "A woman on the balcony holds up a parrot.",
+                            "format": "text/plain",
+                            "language": "en"
+                        },
+                        {
+                            "type": "TextualBody",
+                            "value": "Mae menyw ar y balconi yn dal parot i fyny.",
+                            "format": "text/plain",
+                            "language": "cy"
+                        }
+                    ]
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/547644.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:256,290,81,131"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:bc8cbb66-122e-4c17-a699-dd57c89a7af7",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "The bay seen through the arch, with a mountain beyond.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/547644.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:238,475,269,200"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 2981,
+        "state": "pending",
+        "annotations": [
+            {
+                "id": "urn:uuid:f5dbf47c-8c24-4d25-b74f-5cb03f014a6b",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "A man resting in the shade of the wall.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/547644.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:131,838,119,100"
+                    }
+                }
+            }
+        ]
+    }
+]

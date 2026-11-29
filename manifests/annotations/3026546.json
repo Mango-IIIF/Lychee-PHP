@@ -1,0 +1,121 @@
+[
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:67824ec8-cf69-48fb-ae19-0e6321f8926b",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "Choice",
+                        "items": [
+                            {
+                                "type": "TextualBody",
+                                "value": "Manx Shearwater",
+                                "format": "text/plain",
+                                "language": "en"
+                            },
+                            {
+                                "type": "TextualBody",
+                                "value": "Aderyn drycin Manaw",
+                                "format": "text/plain",
+                                "language": "cy"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "SpecificResource",
+                        "source": "http://www.wikidata.org/entity/Q208405",
+                        "label": {
+                            "en": [
+                                "Manx Shearwater"
+                            ],
+                            "cy": [
+                                "Aderyn drycin Manaw"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:526,1359,338,206"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1,
+        "annotations": [
+            {
+                "id": "urn:uuid:88f1d021-91d1-41bb-91c2-5249e9ed6de9",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q7367404",
+                        "label": {
+                            "en": [
+                                "Rosario Mazzeo"
+                            ],
+                            "cy": [
+                                "Rosario Mazzeo"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:826,713,601,2102"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 99,
+        "annotations": [
+            {
+                "id": "urn:uuid:26df21c2-efaa-4b5d-bcc0-34f7ff827469",
+                "type": "Annotation",
+                "motivation": "linking",
+                "body": [
+                    {
+                        "type": "TextualBody",
+                        "value": "The same bird arriving back at Skokholm on 16 June 1952.",
+                        "format": "text/plain",
+                        "language": "en"
+                    },
+                    {
+                        "type": "SpecificResource",
+                        "source": {
+                            "id": "https://404mike.github.io/iiif-training/manifests/3026556.json/canvas/0",
+                            "type": "Canvas"
+                        }
+                    }
+                ],
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    }
+]

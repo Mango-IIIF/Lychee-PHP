@@ -1,0 +1,119 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:583aefde-ce2f-4b52-b521-23c1f2f53b7a",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "The ruined tower"
+                    ],
+                    "cy": [
+                        "Y tŵr adfeiliedig"
+                    ]
+                },
+                "body": {
+                    "type": "Choice",
+                    "items": [
+                        {
+                            "type": "TextualBody",
+                            "value": "Only parts of the castle's towers and walls still stand. It was slighted on Parliament's orders in 1649, after the Civil War.",
+                            "format": "text/plain",
+                            "language": "en"
+                        },
+                        {
+                            "type": "TextualBody",
+                            "value": "Dim ond rhannau o dyrau a muriau'r castell sy'n sefyll heddiw. Fe'i dinistriwyd ar orchymyn y Senedd ym 1649, ar ôl y Rhyfel Cartref.",
+                            "format": "text/plain",
+                            "language": "cy"
+                        }
+                    ]
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/445580.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:303,124,162,227"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:9b23e220-b645-41b9-ad0d-df26d6f88885",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "TextualBody",
+                        "value": "Gorsedd stones",
+                        "format": "text/plain",
+                        "language": "en"
+                    },
+                    {
+                        "type": "SpecificResource",
+                        "source": "http://www.wikidata.org/entity/Q5586875",
+                        "label": {
+                            "en": [
+                                "Gorsedd stones"
+                            ],
+                            "cy": [
+                                "Cylch yr Orsedd"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/445580.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "SvgSelector",
+                        "value": "<svg><polygon points=\"578,172 612,155 688,162 704,234 704,426 575,419\" /></svg>"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 2981,
+        "annotations": [
+            {
+                "id": "urn:uuid:5a0e4c71-0639-4113-92b6-c15402ee42c6",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q319745",
+                        "label": {
+                            "en": [
+                                "Aberystwyth Castle"
+                            ],
+                            "cy": [
+                                "Castell Aberystwyth"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/445580.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    }
+]

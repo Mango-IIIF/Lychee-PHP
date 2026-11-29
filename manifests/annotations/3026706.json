@@ -1,0 +1,138 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:795cbbc7-3143-46a8-8adb-444605c3616a",
+                "type": "Annotation",
+                "motivation": "supplementing",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "THE WEST WALES FIELD SOCIETY",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:500,55,963,80"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:b907e054-ef11-4e1e-952b-67ad713159aa",
+                "type": "Annotation",
+                "motivation": "supplementing",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "3.7.52",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:1430,280,238,70"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:0b49fc8f-5140-4cdc-976d-879be53eaae0",
+                "type": "Annotation",
+                "motivation": "supplementing",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "+ You could supply photos if necessary?",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:280,1475,1000,125"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 99,
+        "annotations": [
+            {
+                "id": "urn:uuid:e2416e54-7dce-40d4-aed8-06967c0d49fd",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q13130916",
+                        "label": {
+                            "en": [
+                                "Ronald Lockley"
+                            ],
+                            "cy": [
+                                "Ronald Lockley"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:1025,1300,475,175"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 2981,
+        "annotations": [
+            {
+                "id": "urn:uuid:024b4d91-7da4-4bf7-ae92-4731ad5661be",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Lockley's covering letter to Rosario Mazzeo, sent with the draft article.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    }
+]

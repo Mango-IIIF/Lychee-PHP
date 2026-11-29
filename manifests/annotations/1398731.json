@@ -1,0 +1,173 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:bfe97572-d3dd-4b32-89f0-eaa62479c577",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "David Jones"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "The contributor's grandfather, standing at the back on the left.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:1283,325,1064,2127"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:cb3399ce-139c-4e9d-a7c9-14a00c22b5d3",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "John Jones"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Standing at the back on the right, in army uniform.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:2784,238,1032,2503"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:19e40758-4d0c-4c70-9b5f-119feba4aeb4",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "William Jones"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Seated at the front on the left.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:313,1095,1533,1971"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:42af73a6-a2cb-4526-a727-cf04606aecf9",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "Jane Mary Jones"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Seated in the middle.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:2015,1145,1126,1908"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:1c1335bd-775e-4a9d-822e-1715bca608b7",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "label": {
+                    "en": [
+                        "Catherine Jones (née Rowlands)"
+                    ]
+                },
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Seated at the front on the right.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:3191,1107,1439,1952"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:4a70ed80-bb89-4c52-aba9-6faf841c2b96",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": {
+                    "type": "Choice",
+                    "items": [
+                        {
+                            "type": "TextualBody",
+                            "value": "studio portrait",
+                            "format": "text/plain",
+                            "language": "en"
+                        },
+                        {
+                            "type": "TextualBody",
+                            "value": "portread stiwdio",
+                            "format": "text/plain",
+                            "language": "cy"
+                        }
+                    ]
+                },
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/1398731.json/canvas/0",
+                    "type": "Canvas"
+                }
+            }
+        ]
+    }
+]

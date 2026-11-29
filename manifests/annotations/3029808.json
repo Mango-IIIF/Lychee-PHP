@@ -1,0 +1,105 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:a3d98a06-8f4a-40dc-a22e-2805cb626642",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Preparing the meal on the rocks before the fishing trip.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3029808.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:647,323,336,487"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:f1c8d88d-92b2-48e0-bc0a-fbe668cd588f",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "cooking pot",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3029808.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:412,563,168,218"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "state": "pending",
+        "annotations": [
+            {
+                "id": "urn:uuid:8739b57e-c0c0-4369-a35f-d3ab1a7d30d6",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "A young boy standing on the rocks.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3029808.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:277,244,176,462"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:b96c3c98-efd9-42d4-a1b9-b9a9e1e39579",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "sailing boat",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3029808.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:479,311,218,67"
+                    }
+                }
+            }
+        ]
+    }
+]

@@ -1,0 +1,10 @@
+/vendor/
+/node_modules/
+/public/vendor/
+/database/*.sqlite
+/storage/*.key
+/.env
+/.phpunit.cache
+/.phpunit.result.cache
+/public/storage
+/storage/app/public/transcripts/

@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      # The site's permanent base URL: its IIIF URIs are built from it, and some are stored.
+      APP_URL: "http://localhost:${APP_PORT:-8080}"
+    volumes:
+      # Laravel's storage: the SQLite database (storage/app/lychee.sqlite), sessions and logs.
+      - storage:/var/www/html/storage
+      # Edit the code, views, migrations, page script and tests without rebuilding.
+      - ./app:/var/www/html/app
+      - ./resources:/var/www/html/resources
+      - ./routes:/var/www/html/routes
+      - ./database:/var/www/html/database
+      - ./public/assets:/var/www/html/public/assets
+      - ./tests:/var/www/html/tests
+      - ./phpunit.xml:/var/www/html/phpunit.xml
+
+volumes:
+  storage:

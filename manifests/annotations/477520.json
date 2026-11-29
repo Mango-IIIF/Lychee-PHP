@@ -1,0 +1,69 @@
+[
+    {
+        "uid": 4567,
+        "annotations": [
+            {
+                "id": "urn:uuid:542bfde0-72ab-4caf-8822-cfcbe3887e73",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "TextualBody",
+                        "value": "bee smoker",
+                        "format": "text/plain",
+                        "language": "en"
+                    },
+                    {
+                        "type": "SpecificResource",
+                        "source": "http://www.wikidata.org/entity/Q591805",
+                        "label": {
+                            "en": [
+                                "bee smoker"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/477520.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:785,260,195,366"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:a3351cf4-5d61-47e8-b504-6009a13af848",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Smoke calms the bees before the hive is opened.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/477520.json/canvas/0",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:739,65,195,228"
+                    }
+                }
+            }
+        ]
+    }
+]
