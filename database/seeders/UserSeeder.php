@@ -31,17 +31,17 @@ final class UserSeeder extends Seeder
      * What each one owns is in NodeSeeder.
      */
     private const USERS = [
-        1 => ['Site Admin', 'admin@example.org', 'administrator', true],
-        99 => ['Collection Moderator', 'moderator@example.org', 'moderator', true],
-        1203 => ['Rhys Evans', 'rhys@example.org', 'member', true],
-        2981 => ['Siân Morgan', 'sian@example.org', 'member', true],
+        1 => ['Site Admin', 'admin@pcw.wales', 'administrator', true],
+        99 => ['Collection Moderator', 'moderator@pcw.wales', 'moderator', true],
+        1203 => ['Rhys Evans', 'rhys@pcw.wales', 'member', true],
+        2981 => ['Siân Morgan', 'sian@pcw.wales', 'member', true],
         // Keeps her family photographs to herself.
-        4567 => ['Jane Jones', 'jane@example.org', 'member', false],
+        4567 => ['Jane Jones', 'jane@pcw.wales', 'member', false],
         // One of the annotators in Lychee's audio and video samples.
-        3342 => ['Tom Davies', 'tom@example.org', 'member', true],
+        3342 => ['Tom Davies', 'tom@pcw.wales', 'member', true],
         // Own nothing: they can only annotate items that are open to everyone.
-        5001 => ['Demo User One', 'demo1@example.org', 'member', true],
-        5002 => ['Demo User Two', 'demo2@example.org', 'member', true],
+        5001 => ['Demo User One', 'demo1@pcw.wales', 'member', true],
+        5002 => ['Demo User Two', 'demo2@pcw.wales', 'member', true],
     ];
 
     public function run(): void

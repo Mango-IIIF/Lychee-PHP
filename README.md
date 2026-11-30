@@ -45,14 +45,14 @@ Every account's password is **`password`**. Log in with the email address.
 
 | Name | Email | Role | Owns | Their items open to annotation? |
 |---|---|---|---|---|
-| Site Admin | `admin@example.org` | Administrator | the Penry Williams painting, Merched y Wawr, the two recordings; the oral histories collection | yes |
-| Collection Moderator | `moderator@example.org` | Moderator | nothing | n/a |
-| Rhys Evans | `rhys@example.org` | Member | the castle, the abandoned building, the beekeeping smoker, the Buenos Aires training day; the Ceredigion collection | yes |
-| Siân Morgan | `sian@example.org` | Member | Skomer, the three Manx shearwater items, the Karachi fishing trip; the shearwater collection | yes |
-| Jane Jones | `jane@example.org` | Member | the two Jones family pictures | **no**: only Jane may annotate them |
-| Tom Davies | `tom@example.org` | Member | nothing (one of the annotators in Lychee's recordings) | n/a |
-| Demo User One | `demo1@example.org` | Member | nothing | n/a |
-| Demo User Two | `demo2@example.org` | Member | nothing | n/a |
+| Site Admin | `admin@pcw.wales` | Administrator | the Penry Williams painting, Merched y Wawr, the two recordings; the oral histories collection | yes |
+| Collection Moderator | `moderator@pcw.wales` | Moderator | nothing | n/a |
+| Rhys Evans | `rhys@pcw.wales` | Member | the castle, the abandoned building, the beekeeping smoker, the Buenos Aires training day; the Ceredigion collection | yes |
+| Siân Morgan | `sian@pcw.wales` | Member | Skomer, the three Manx shearwater items, the Karachi fishing trip; the shearwater collection | yes |
+| Jane Jones | `jane@pcw.wales` | Member | the two Jones family pictures | **no**: only Jane may annotate them |
+| Tom Davies | `tom@pcw.wales` | Member | nothing (one of the annotators in Lychee's recordings) | n/a |
+| Demo User One | `demo1@pcw.wales` | Member | nothing | n/a |
+| Demo User Two | `demo2@pcw.wales` | Member | nothing | n/a |
 
 What they can do (tender WP3, `app/Annotation/AnnotationAccess.php`):
 

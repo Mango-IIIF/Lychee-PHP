@@ -80,7 +80,7 @@ final class HttpTest extends TestCase
 
     public function testUsersLogInWithTheirEmailAndPassword(): void
     {
-        $this->post('/login', ['email' => 'jane@example.org', 'password' => UserSeeder::PASSWORD])->assertRedirect('/');
+        $this->post('/login', ['email' => 'jane@pcw.wales', 'password' => UserSeeder::PASSWORD])->assertRedirect('/');
         $this->assertAuthenticatedAs($this->user(self::JANE));
 
         $this->post('/logout')->assertRedirect('/');
@@ -89,7 +89,7 @@ final class HttpTest extends TestCase
 
     public function testAWrongPasswordIsRefused(): void
     {
-        $this->from('/login')->post('/login', ['email' => 'jane@example.org', 'password' => 'wrong'])
+        $this->from('/login')->post('/login', ['email' => 'jane@pcw.wales', 'password' => 'wrong'])
             ->assertRedirect('/login')
             ->assertSessionHasErrors('email');
         $this->assertGuest();
