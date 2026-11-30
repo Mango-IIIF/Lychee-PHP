@@ -134,5 +134,258 @@
                 }
             }
         ]
+    },
+    {
+        "uid": 2981,
+        "annotations": [
+            {
+                "id": "urn:uuid:0da4efb4-9753-4e86-b589-f7986dec8366",
+                "type": "Annotation",
+                "motivation": "supplementing",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Submitted by\nR.M. Lockley\nGumfreston, Tenby\nPembrokeshire\nGt. Britain",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/1",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:365,390,775,375"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:346da490-e03a-49de-ada1-0338bdeb975a",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Lockley clears the illustrations: Charles Tunnicliffe's sketches from Letters from Skokholm, reproduced with the permission of the artist and the publishers, J. M. Dent & Sons.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/1",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:365,800,1425,150"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:c66d8238-f930-4b6d-803c-ab223c8ffb1e",
+                "type": "Annotation",
+                "motivation": "supplementing",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "A RECORD-BREAKING BRITISH SHEARWATER\nFlies From Boston to Wales\n3,200 miles in 12½ days\nby R.M.Lockley",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/2",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:360,155,645,225"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 1203,
+        "annotations": [
+            {
+                "id": "urn:uuid:6b186a08-e440-4137-8198-65a8f442e705",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q7367404",
+                        "label": {
+                            "en": [
+                                "Rosario Mazzeo"
+                            ],
+                            "cy": [
+                                "Rosario Mazzeo"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/2",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:855,450,260,50"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:d8f50d81-249e-4b9d-9549-19670135f397",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "TextualBody",
+                        "value": "Charles Tunnicliffe",
+                        "format": "text/plain",
+                        "language": "en"
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/1",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:365,835,420,50"
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "uid": 3342,
+        "annotations": [
+            {
+                "id": "urn:uuid:ed4e95e1-1911-4381-bc1c-b919f6196494",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Lockley's ink corrections: \"raises in\" is struck out, and the sentence now reads \"is confronted with the problem of an unknown orientation mechanism\".",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/12",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:380,1040,960,75"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:64b38767-e4e4-4a16-b380-bfc1eece71e4",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q8678",
+                        "label": {
+                            "en": [
+                                "Rio de Janeiro"
+                            ],
+                            "cy": [
+                                "Rio de Janeiro"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/12",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:850,930,200,65"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:941f1162-7077-4bc2-8741-f2ce2b580e41",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q1041",
+                        "label": {
+                            "en": [
+                                "Senegal"
+                            ],
+                            "cy": [
+                                "Senegal"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/12",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:535,280,135,50"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:7b484fe2-f338-455f-8856-ee8176bbdc21",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "TextualBody",
+                        "value": "AX6587",
+                        "format": "text/plain",
+                        "language": "en"
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026706.json/canvas/12",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:280,1185,360,55"
+                    }
+                }
+            }
+        ]
     }
 ]

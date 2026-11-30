@@ -123,5 +123,105 @@
                 }
             }
         ]
+    },
+    {
+        "uid": 2981,
+        "annotations": [
+            {
+                "id": "urn:uuid:d2d93736-0bff-4c55-8124-4980303ac1a6",
+                "type": "Annotation",
+                "motivation": "identifying",
+                "body": [
+                    {
+                        "type": "SpecificResource",
+                        "purpose": "identifying",
+                        "source": "http://www.wikidata.org/entity/Q7367404",
+                        "label": {
+                            "en": [
+                                "Rosario Mazzeo"
+                            ],
+                            "cy": [
+                                "Rosario Mazzeo"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/1",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:2060,645,1310,2080"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:abd7f187-6b3e-4c63-af7c-9d4cf09b112d",
+                "type": "Annotation",
+                "motivation": "tagging",
+                "body": [
+                    {
+                        "type": "Choice",
+                        "items": [
+                            {
+                                "type": "TextualBody",
+                                "value": "Manx Shearwater",
+                                "format": "text/plain",
+                                "language": "en"
+                            },
+                            {
+                                "type": "TextualBody",
+                                "value": "Aderyn drycin Manaw",
+                                "format": "text/plain",
+                                "language": "cy"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "SpecificResource",
+                        "source": "http://www.wikidata.org/entity/Q208405",
+                        "label": {
+                            "en": [
+                                "Manx Shearwater"
+                            ],
+                            "cy": [
+                                "Aderyn drycin Manaw"
+                            ]
+                        }
+                    }
+                ],
+                "target": {
+                    "type": "SpecificResource",
+                    "source": {
+                        "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/1",
+                        "type": "Canvas"
+                    },
+                    "selector": {
+                        "type": "FragmentSelector",
+                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                        "value": "xywh=pixel:745,890,555,290"
+                    }
+                }
+            },
+            {
+                "id": "urn:uuid:fc4642b1-f1ef-471c-a39b-475c771350af",
+                "type": "Annotation",
+                "motivation": "commenting",
+                "body": {
+                    "type": "TextualBody",
+                    "value": "Mazzeo throws shearwater AX6587 into the air at the edge of Logan Airport, Boston, at 08.15 on 3 June 1952.",
+                    "format": "text/plain",
+                    "language": "en"
+                },
+                "target": {
+                    "id": "https://404mike.github.io/iiif-training/manifests/3026546.json/canvas/1",
+                    "type": "Canvas"
+                }
+            }
+        ]
     }
 ]
