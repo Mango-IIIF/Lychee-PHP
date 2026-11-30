@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Behind Vercel's proxy (or any other that ends TLS), believe its X-Forwarded-* headers, so
+        // URLs built with url() and redirects are https: the editor's save and sources URLs would
+        // otherwise be http://, which the browser blocks on an https page.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

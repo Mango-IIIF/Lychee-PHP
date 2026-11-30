@@ -43,6 +43,20 @@ final class HttpTest extends TestCase
         $this->signIn(self::JANE)->get('/node/1398731')->assertSee('Add an annotation')->assertSee('Edit');
     }
 
+    public function testBehindAnHttpsProxyTheEditorIsGivenHttpsUrls(): void
+    {
+        // As on Vercel: TLS ends at the proxy, which forwards plain HTTP with X-Forwarded-Proto.
+        // http:// URLs on an https page are blocked as mixed content, so the editor couldn't load
+        // the user's pending annotations or save.
+        $page = $this->signIn(self::RHYS)
+            ->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-Port' => '443'])
+            ->get('/node/445580/annotate')->assertOk()->getContent();
+
+        self::assertStringContainsString('https:\/\/localhost\/node\/445580\/annotations', $page);
+        self::assertStringContainsString('https:\/\/localhost\/node\/445580\/annotate\/annotations', $page);
+        self::assertStringNotContainsString('http:\/\/localhost\/node', $page);
+    }
+
     public function testMangoShowsARecordingInAvModeAndAnImageInViewerMode(): void
     {
         // In av mode the player options sit at the top level of the config, not under "av".
