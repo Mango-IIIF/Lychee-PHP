@@ -24,4 +24,5 @@ COPY --from=php-packages /app/vendor ./vendor
 COPY --from=frontend /app/public/vendor ./public/vendor
 COPY . .
 RUN php artisan package:discover
-ENTRYPOINT ["docker/entrypoint.sh"]
+# Run through sh, so the script needn't be executable (editing it from Windows can drop the bit).
+ENTRYPOINT ["sh", "docker/entrypoint.sh"]
