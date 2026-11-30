@@ -43,23 +43,26 @@ final class HttpTest extends TestCase
         $this->signIn(self::JANE)->get('/node/1398731')->assertSee('Add an annotation')->assertSee('Edit');
     }
 
-    public function testMangoShowsARecordingWithTheAvLayoutAndAnImageWithout(): void
+    public function testMangoShowsARecordingInAvModeAndAnImageInViewerMode(): void
     {
+        // In av mode the player options sit at the top level of the config, not under "av".
         $recording = static fn (array $av): array => ['theme' => 'light', 'language' => 'en', 'header' => ['showBrand' => false, 'showTitle' => false],
-            'av' => ['layout' => 'stacked', 'panels' => ['chapters' => true, 'metadata' => false], 'showAudioArtwork' => false, ...$av]];
+            'layout' => 'stacked', 'panels' => ['chapters' => true, 'metadata' => false], 'showAudioArtwork' => false, ...$av];
         $fixedHeight = 'style="display: block; --mango-viewer-height: min(75vh, 800px);"';
 
         // Audio: Mango sizes itself to the player and its open tab.
         $this->get('/node/550555')->assertOk()
-            ->assertSee('<mango-viewer id="viewer" mode="viewer" manifest-id="' . self::manifestUri(self::AUDIO) . '"', false)
+            ->assertSee('<mango-viewer id="viewer" mode="av" manifest-id="' . self::manifestUri(self::AUDIO) . '"', false)
             ->assertSee('config="' . e(json_encode($recording(['height' => 'auto', 'maxPanelHeight' => '480px']))) . '"', false)
             ->assertSee('style="display: block;"', false)
             ->assertDontSee('mango-av', false);
         // Video and images fill a fixed height.
         $this->get('/node/574604')->assertOk()
+            ->assertSee('<mango-viewer id="viewer" mode="av" manifest-id="' . self::manifestUri(self::VIDEO) . '"', false)
             ->assertSee('config="' . e(json_encode($recording([]))) . '"', false)
             ->assertSee($fixedHeight, false);
         $this->get('/node/445580')
+            ->assertSee('mode="viewer"', false)
             ->assertSee('config="' . e(json_encode(['theme' => 'light', 'language' => 'en'])) . '"', false)
             ->assertSee($fixedHeight, false);
     }
